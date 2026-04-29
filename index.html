@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chhabra Cloth House</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:#0a0a0a;color:#fff;}
+
+/* Navbar */
+nav{background:linear-gradient(90deg,#1a0000,#8B0000);padding:15px 30px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(255,215,0,0.3);}
+.logo{color:gold;font-size:22px;font-weight:bold;letter-spacing:2px;}
+.nav-links a{color:#fff;text-decoration:none;margin-left:20px;font-size:15px;transition:color 0.3s;}
+.nav-links a:hover{color:gold;}
+
+/* Hero Banner */
+.hero{background:linear-gradient(135deg,#1a0000,#8B0000,#1a0000);min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;animation:fadeIn 1.5s ease;}
+.hero h1{font-size:56px;color:gold;letter-spacing:6px;text-shadow:0 0 30px rgba(255,215,0,0.5);margin-bottom:10px;}
+.hero h2{font-size:20px;color:#fff;letter-spacing:4px;margin-bottom:20px;}
+.hero p{font-size:16px;color:#ccc;margin-bottom:30px;}
+.hero-btn{background:gold;color:#1a0000;padding:14px 40px;border:none;border-radius:30px;font-size:16px;font-weight:bold;cursor:pointer;transition:transform 0.3s,box-shadow 0.3s;}
+.hero-btn:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(255,215,0,0.6);}
+
+/* Section Title */
+.section-title{text-align:center;padding:50px 20px 20px;font-size:32px;color:gold;letter-spacing:3px;}
+.section-line{width:80px;height:3px;background:gold;margin:0 auto 40px;}
+
+/* Products Grid */
+.products{padding:20px 40px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+.product-card{background:linear-gradient(145deg,#1a0000,#2a0000);border:1px solid rgba(255,215,0,0.2);border-radius:15px;overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;cursor:pointer;}
+.product-card:hover{transform:translateY(-10px);box-shadow:0 20px 40px rgba(255,215,0,0.2);}
+.product-img{width:100%;height:280px;object-fit:cover;}
+.product-info{padding:20px;}
+.product-name{font-size:18px;color:gold;margin-bottom:8px;}
+.product-price{font-size:22px;color:#fff;font-weight:bold;margin-bottom:15px;}
+.product-badge{background:#8B0000;color:gold;padding:4px 12px;border-radius:20px;font-size:12px;display:inline-block;margin-bottom:10px;}
+.out-of-stock{background:#333;color:#666;padding:12px;border:none;border-radius:8px;width:100%;font-size:14px;cursor:not-allowed;}
+.want-btn{background:linear-gradient(90deg,#8B0000,gold);color:#fff;padding:12px;border:none;border-radius:8px;width:100%;font-size:15px;font-weight:bold;cursor:pointer;transition:opacity 0.3s;}
+.want-btn:hover{opacity:0.9;}
+
+/* WhatsApp Float */
+.whatsapp-float{position:fixed;bottom:25px;right:25px;background:#25D366;color:#fff;padding:15px 20px;border-radius:50px;text-decoration:none;font-weight:bold;font-size:15px;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:transform 0.3s;z-index:999;}
+.whatsapp-float:hover{transform:scale(1.1);}
+
+/* Footer */
+footer{background:#0a0000;border-top:1px solid rgba(255,215,0,0.2);text-align:center;padding:30px;color:#888;}
+footer span{color:gold;}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+  <div class="logo">✦ CHHABRA CLOTH HOUSE ✦</div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <h1>CHHABRA</h1>
+  <h2>CLOTH HOUSE</h2>
+  <p>Premium Fabrics & Dresses — jansath's Finest</p>
+  <button class="hero-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+    Explore Collection ✦
+  </button>
+</section>
+
+<!-- Products -->
+<div class="section-title fade-in">Our Collection</div>
+<div class="section-line"></div>
+
+<div class="products" id="products">
+
+  <!-- Product 1 -->
+  <div class="product-card fade-in">
+    <img class="product-img" src="https://via.placeholder.com/400x280/8B0000/gold?text=Silk+Saree" alt="Silk Saree"/>
+    <div class="product-info">
+      <span class="product-badge">Best Seller</span>
+      <div class="product-name">Banarasi Silk Saree</div>
+      <div class="product-price">₹1,200</div>
+      <button class="want-btn" onclick="orderOnWhatsApp('Banarasi Silk Saree','₹1,200')">
+        I Want This 🛍️
+      </button>
+    </div>
+  </div>
+
+  <!-- Product 2 -->
+  <div class="product-card fade-in">
+    <img class="product-img" src="https://via.placeholder.com/400x280/8B0000/gold?text=Cotton+Suit" alt="Cotton Suit"/>
+    <div class="product-info">
+      <span class="product-badge">New Arrival</span>
+      <div class="product-name">Pure Cotton Suit</div>
+      <div class="product-price">₹850</div>
+      <button class="want-btn" onclick="orderOnWhatsApp('Pure Cotton Suit','₹850')">
+        order on whatapp 🛍️
+      </button>
+    </div>
+  </div>
+
+  <!-- Product 3 -->
+  <div class="product-card fade-in">
+    <img class="product-img" src="https://via.placeholder.com/400x280/8B0000/gold?text=Lehenga" alt="Lehenga"/>
+    <div class="product-info">
+      <span class="product-badge">Trending</span>
+      <div class="product-name">Designer Lehenga</div>
+      <div class="product-price">₹3,500</div>
+      <button class="out-of-stock" disabled>Out of Stock</button>
+    </div>
+  </div>
+
+  <!-- Product 4 -->
+  <div class="product-card fade-in">
+    <img class="product-img" src="https://via.placeholder.com/400x280/8B0000/gold?text=Fabric" alt="Fabric"/>
+    <div class="product-info">
+      <span class="product-badge">Premium</span>
+      <div class="product-name">Premium Linen Fabric</div>
+      <div class="product-price">₹300/meter</div>
+      <button class="want-btn" onclick="orderOnWhatsApp('Premium Linen Fabric','₹300/meter')">
+        order on whatsapp 🛍️
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Contact -->
+<div class="section-title fade-in" id="contact">Visit Us</div>
+<div class="section-line"></div>
+<div style="text-align:center;padding:20px 20px 60px;color:#ccc;line-height:2.5;font-size:16px;">
+  <p>📍 Chhabra Cloth House, jansath,muzaffarnagar, Uttar Pradesh</p>
+  <p>📞 +91-9286175004</p>
+  <p>🕐 Monday to Sunday: 10am – 8:30pm</p>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 <span>Chhabra Cloth House</span>. All Rights Reserved. Made with ❤️ in Bareilly</p>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a class="whatsapp-float" href="https://wa.me/91XXXXXXXXXX" target="_blank">
+  💬 WhatsApp Us
+</a>
+
+<script>
+// WhatsApp Order Function
+function orderOnWhatsApp(product, price) {
+  const phone = '919286175004';
+  const message = `Hello Chhabra Cloth House! 👋%0AI am interested in: *${product}*%0APrice: *${price}*%0APlease confirm my order.`;
+  window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+}
+
+// Scroll Animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
